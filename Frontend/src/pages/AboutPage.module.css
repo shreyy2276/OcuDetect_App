@@ -1,0 +1,141 @@
+/* src/pages/AboutPage.module.css */
+
+/* Keep these variables if not in :root */
+:root {
+  --bg-dark: #0a192f;
+  --bg-light: #111827;
+  --text-light: #ccd6f6;
+  --text-lighter: #e5e7eb;
+  --brand-teal: #64ffda;
+  --brand-teal-darker: #4abeb5;
+  --border-color: #374151;
+  --danger-color: #ef4444;
+}
+
+.pageContainer {
+  /* This container handles the background, padding, shadow etc. */
+  background-color: var(--bg-light); /* bg-gray-800 */
+  border-radius: 0.5rem; /* rounded-lg */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-xl */
+  max-width: 56rem; /* max-w-4xl */
+  margin-left: auto;
+  margin-right: auto;
+  display: flex; /* Use flexbox to manage inner content */
+  flex-direction: column;
+  /* --- NEW: Define a max height relative to viewport --- */
+  /* Adjust vh value based on how much space header/navbar take */
+  /* e.g., 100vh - header_height - navbar_height - footer_height - margins */
+  max-height: calc(
+    100vh - 200px
+  ); /* Example: Adjust 200px based on actual layout */
+  /* animation: fade-in-down 0.6s ease-out forwards; */ /* Apply animation if needed */
+  /* opacity: 0; */
+}
+
+.title {
+  font-size: 1.875rem; /* text-3xl */
+  font-weight: bold;
+  color: var(--brand-teal);
+  margin-bottom: 1.5rem; /* mb-6 */
+  border-bottom: 1px solid var(--border-color); /* border-b border-gray-700 */
+  padding: 1.5rem 1.5rem 0.75rem 1.5rem; /* Add padding here */
+  /* Make title sticky if needed within the container, might require adjustments */
+  /* position: sticky; */
+  /* top: 0; */
+  /* background-color: var(--bg-light); */ /* Background needed if sticky */
+}
+
+/* --- NEW: Inner container for scrollable content --- */
+.scrollableContent {
+  flex-grow: 1; /* Allow this section to take available space */
+  overflow-y: auto; /* Enable vertical scrollbar ONLY when needed */
+  padding: 0 1.5rem 1.5rem 1.5rem; /* Add padding here, remove from .content */
+  color: var(--text-lighter); /* text-gray-300 */
+}
+/* Optional: Style the scrollbar */
+.scrollableContent::-webkit-scrollbar {
+  width: 8px;
+}
+.scrollableContent::-webkit-scrollbar-track {
+  background: var(--bg-light);
+  border-radius: 4px;
+}
+.scrollableContent::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 4px;
+}
+.scrollableContent::-webkit-scrollbar-thumb:hover {
+  background-color: #555;
+}
+/* --- END NEW --- */
+
+/* Styles for the content *inside* the scrollable area */
+.content p,
+.content ol {
+  margin-bottom: 1.5rem;
+  font-size: 1.125rem; /* text-lg */
+}
+.content ol {
+  list-style-position: inside;
+  padding-left: 0.5rem;
+}
+.content li {
+  margin-bottom: 0.75rem;
+}
+
+.subtitle {
+  font-size: 1.5rem; /* text-2xl */
+  font-weight: 600; /* font-semibold */
+  color: var(--brand-teal);
+  padding-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.highlight {
+  color: var(--brand-teal);
+  font-weight: 600;
+}
+
+.disclaimerSection {
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.disclaimerTitle {
+  font-size: 1.25rem; /* text-xl */
+  font-weight: 600; /* font-semibold */
+  color: var(--danger-color); /* text-red-500 */
+  margin-bottom: 0.5rem; /* mb-2 */
+}
+
+.disclaimerText {
+  font-size: 0.875rem; /* text-sm */
+  color: #9ca3af; /* text-gray-400 */
+}
+
+@media (min-width: 640px) {
+  /* sm breakpoint */
+  .title {
+    font-size: 2.25rem; /* sm:text-4xl */
+  }
+  .disclaimerText {
+    font-size: 1rem; /* sm:text-base */
+  }
+  .pageContainer {
+    /* Adjust padding for larger screens if title padding was added */
+    /* padding: 0; */ /* Remove outer padding if title/scrollable have it */
+  }
+  .title {
+    padding: 2.5rem 2.5rem 0.75rem 2.5rem;
+  }
+  .scrollableContent {
+    padding: 0 2.5rem 2.5rem 2.5rem;
+  }
+}
+
+.disclaimerHighlight {
+  color: #f87171; /* text-red-400 */
+  font-weight: bold;
+}

@@ -1,0 +1,56 @@
+/* src/components/LoadingIndicator.module.css */
+
+.container {
+  width: 100%;
+  max-width: 32rem; /* max-w-lg */
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 2.5rem; /* py-10 */
+  padding-bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.loadingText {
+  font-size: 1.125rem; /* text-lg */
+  color: var(--text-lighter, #e5e7eb); /* text-gray-300 */
+  margin-bottom: 1.5rem; /* mb-6 */
+  /* Add pulse animation if desired (make sure @keyframes pulse is in index.css) */
+  /* animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; */
+}
+
+/* Spinner using border technique */
+.spinner {
+  height: 5rem; /* h-20 */
+  width: 5rem; /* w-20 */
+  border-radius: 50%; /* rounded-full */
+  /* Creates the spinning effect */
+  border-top: 3px solid var(--brand-teal, #64ffda);
+  border-right: 3px solid var(--brand-teal, #64ffda);
+  border-bottom: 3px solid var(--brand-teal, #64ffda);
+  border-left: 3px solid transparent; /* One side transparent */
+  margin-left: auto;
+  margin-right: auto;
+  /* Make sure @keyframes spin is defined in index.css */
+  animation: spin 1s linear infinite;
+}
+
+.loadingSubtext {
+    margin-top: 1rem; /* mt-4 */
+    font-size: 0.875rem; /* text-sm */
+    color: #6b7280; /* text-gray-500 */
+}
+
+/* --- Make sure spin animation is in index.css --- */
+/*
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+*/

@@ -1,0 +1,9 @@
+Flask
+Flask-Cors
+torch 
+torchvision 
+timm 
+numpy 
+opencv-python-headless 
+Pillow 
+scikit-learn
